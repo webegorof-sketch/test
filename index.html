@@ -18,20 +18,16 @@
     		top: 20px;
     		font-size: 25px;
 		}
-		.next {
+		frame {
+			position: absolute;
 			width: 100%;
-   		    height: 15%;
-    		position: absolute;
-    		bottom: 0;
-    		right: 0;
-    		cursor: pointer;
+			bottom: 0;
 		}
 	</style>
 </head>
 <body>
 	<div class="video-name"></div>
-	<iframe src='#' width='720' height='576' frameborder='0' scrolling='no' webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-	<div class="next">></div>
+	<iframe src='#'frameborder='0' scrolling='no' webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
 	<script>
 		const vids = [
 			'https://my.mail.ru/video/embed/699861218621391404',
@@ -106,7 +102,7 @@
 		let been = []
 		document.title = titleVideo[random]
 		been.push(random)
-		document.querySelector('.next').addEventListener('click', () => {
+		videoName.addEventListener('click', () => {
 			random = getTrueRandomInt(vids.length)
 			while (been.includes(random)) {
 			  random = getTrueRandomInt(vids.length)
